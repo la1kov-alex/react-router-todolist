@@ -1,0 +1,151 @@
+.todoItem {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 18px 20px;
+	background: white;
+	margin-bottom: 12px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	border-left: 5px solid #339af0;
+	transition: all 0.3s ease;
+	animation: slideIn 0.3s ease;
+}
+
+.todoItem:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.todoItem.completed {
+	opacity: 0.8;
+	border-left-color: #51cf66;
+	background: #f8f9fa;
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.checkbox {
+	width: 20px;
+	height: 20px;
+	cursor: pointer;
+	accent-color: #51cf66;
+}
+
+.todoText {
+	flex: 1;
+	font-size: 16px;
+	color: #2b2d42;
+	line-height: 1.5;
+	word-break: break-word;
+}
+
+.todoItem.completed .todoText {
+	text-decoration: line-through;
+	color: #6c757d;
+}
+
+.editInput {
+	flex: 1;
+	padding: 10px 14px;
+	border: 2px solid #339af0;
+	border-radius: 6px;
+	font-size: 16px;
+	background: white;
+	transition: all 0.3s ease;
+}
+
+.editInput:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(51, 154, 240, 0.1);
+}
+
+.actions {
+	display: flex;
+	gap: 8px;
+}
+
+.editButton,
+.saveButton,
+.cancelButton,
+.deleteButton {
+	padding: 8px 16px;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	transition: all 0.3s ease;
+	white-space: nowrap;
+}
+
+.editButton {
+	background: #ffd43b;
+	color: #2b2d42;
+}
+
+.editButton:hover {
+	background: #fcc419;
+	transform: translateY(-1px);
+}
+
+.saveButton {
+	background: #51cf66;
+	color: white;
+}
+
+.saveButton:hover {
+	background: #40c057;
+	transform: translateY(-1px);
+}
+
+.cancelButton {
+	background: #adb5bd;
+	color: white;
+}
+
+.cancelButton:hover {
+	background: #868e96;
+	transform: translateY(-1px);
+}
+
+.deleteButton {
+	background: #ff6b6b;
+	color: white;
+}
+
+.deleteButton:hover {
+	background: #fa5252;
+	transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+	.todoItem {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 15px;
+	}
+
+	.actions {
+		align-self: stretch;
+		justify-content: space-between;
+	}
+
+	.editButton,
+	.saveButton,
+	.cancelButton,
+	.deleteButton {
+		flex: 1;
+		text-align: center;
+	}
+}

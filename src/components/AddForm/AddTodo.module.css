@@ -1,0 +1,55 @@
+.addForm {
+	display: flex;
+	gap: 12px;
+	margin-bottom: 25px;
+	background: white;
+	padding: 20px;
+	border-radius: 12px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.input {
+	flex: 1;
+	padding: 12px 16px;
+	border: 2px solid #e1e5e9;
+	border-radius: 8px;
+	font-size: 16px;
+	transition: all 0.3s ease;
+	background: #f8f9fa;
+}
+
+.input:focus {
+	outline: none;
+	border-color: #4dabf7;
+	background: white;
+	box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.1);
+}
+
+.input::placeholder {
+	color: #adb5bd;
+}
+
+.button {
+	padding: 12px 24px;
+	background: linear-gradient(135deg, #51cf66, #40c057);
+	color: white;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 16px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	white-space: nowrap;
+}
+
+.button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+	background: linear-gradient(135deg, #40c057, #2f9e44);
+}
+
+@media (max-width: 768px) {
+	.addForm {
+		flex-direction: column;
+	}
+}
