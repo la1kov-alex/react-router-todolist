@@ -39,14 +39,33 @@
 	height: 20px;
 	cursor: pointer;
 	accent-color: #51cf66;
+	flex-shrink: 0;
+}
+
+.todoLink {
+	flex: 1;
+	text-decoration: none;
+	color: inherit;
+	min-width: 0; /* Важно для правильного обрезания текста */
 }
 
 .todoText {
-	flex: 1;
 	font-size: 16px;
-	color: #2b2d42;
 	line-height: 1.5;
 	word-break: break-word;
+	cursor: pointer;
+	transition: color 0.3s ease;
+
+	/* Свойства для обрезания длинного текста */
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 100%;
+}
+
+.todoText:hover {
+	color: #339af0;
 }
 
 .todoItem.completed .todoText {
@@ -54,78 +73,12 @@
 	color: #6c757d;
 }
 
-.editInput {
-	flex: 1;
-	padding: 10px 14px;
-	border: 2px solid #339af0;
-	border-radius: 6px;
-	font-size: 16px;
-	background: white;
-	transition: all 0.3s ease;
-}
-
-.editInput:focus {
-	outline: none;
-	box-shadow: 0 0 0 3px rgba(51, 154, 240, 0.1);
-}
-
-.actions {
-	display: flex;
-	gap: 8px;
-}
-
-.editButton,
-.saveButton,
-.cancelButton,
-.deleteButton {
-	padding: 8px 16px;
-	border: none;
-	border-radius: 6px;
-	cursor: pointer;
+.status {
 	font-size: 14px;
+	color: #6c757d;
 	font-weight: 500;
-	transition: all 0.3s ease;
 	white-space: nowrap;
-}
-
-.editButton {
-	background: #ffd43b;
-	color: #2b2d42;
-}
-
-.editButton:hover {
-	background: #fcc419;
-	transform: translateY(-1px);
-}
-
-.saveButton {
-	background: #51cf66;
-	color: white;
-}
-
-.saveButton:hover {
-	background: #40c057;
-	transform: translateY(-1px);
-}
-
-.cancelButton {
-	background: #adb5bd;
-	color: white;
-}
-
-.cancelButton:hover {
-	background: #868e96;
-	transform: translateY(-1px);
-}
-
-.deleteButton {
-	background: #ff6b6b;
-	color: white;
-}
-
-.deleteButton:hover {
-	background: #fa5252;
-	transform: translateY(-1px);
+	flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
@@ -136,16 +89,21 @@
 		padding: 15px;
 	}
 
-	.actions {
-		align-self: stretch;
-		justify-content: space-between;
+	.todoLink {
+		width: 100%;
 	}
 
-	.editButton,
-	.saveButton,
-	.cancelButton,
-	.deleteButton {
-		flex: 1;
-		text-align: center;
+	.todoText {
+		white-space: normal;
+		overflow: visible;
+		text-overflow: clip;
+	}
+
+	.status {
+		align-self: flex-end;
+	}
+
+	.checkbox {
+		align-self: flex-start;
 	}
 }

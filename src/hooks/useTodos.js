@@ -63,30 +63,12 @@ export const useTodos = () => {
 			});
 	};
 
-	const deleteTodo = (id) => {
-		return todoApi
-			.delete(id)
-			.then(() => {
-				setTodos((prev) => prev.filter((todo) => todo.id !== id));
-			})
-			.catch((err) => {
-				setError(err.message);
-				throw err;
-			});
-	};
-
-	const toggleComplete = (id, completed) => {
-		return updateTodo(id, { completed: !completed });
-	};
-
 	return {
 		todos,
 		isLoading,
 		error,
 		addTodo,
 		updateTodo,
-		deleteTodo,
-		toggleComplete,
 		refetch: loadTodos,
 	};
 };

@@ -1,41 +1,14 @@
-.container {
-	max-width: 800px;
-	margin: 0 auto;
-	padding: 20px;
-	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.app {
 	min-height: 100vh;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+	padding: 0;
+	margin: 0;
 }
 
-.title {
-	text-align: center;
-	color: white;
-	margin-bottom: 30px;
-	font-size: 2.5rem;
-	font-weight: 300;
-	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.loading {
-	text-align: center;
-	font-size: 18px;
-	color: white;
-	margin: 60px 0;
-	font-weight: 500;
-}
-
-@media (max-width: 768px) {
-	.container {
-		padding: 15px;
-	}
-
-	.title {
-		font-size: 2rem;
-	}
-}
-
-@media (max-width: 480px) {
-	.title {
-		font-size: 1.75rem;
-	}
+html,
+body {
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
 }

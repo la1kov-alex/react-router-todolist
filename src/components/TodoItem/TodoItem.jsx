@@ -1,16 +1,13 @@
+import { Link } from 'react-router-dom';
 import styles from './TodoItem.module.css';
 
-export const TodoItem = ({
-	todo,
-	isEditing,
-	editingText,
-	onToggleComplete,
-	onStartEditing,
-	onSaveEdit,
-	onCancelEdit,
-	onSetEditingText,
-	onDelete,
-}) => {
+export const TodoItem = ({ todo, onToggleComplete }) => {
+	const truncateText = (text, maxLength = 80) => {
+		if (!text) return '';
+		if (text.length <= maxLength) return text;
+		return text.substring(0, maxLength) + '...';
+	};
+
 	return (
 		<li className={`${styles.todoItem} ${todo.completed ? styles.completed : ''}`}>
 			<input
@@ -20,51 +17,12 @@ export const TodoItem = ({
 				className={styles.checkbox}
 			/>
 
-			{isEditing ? (
-				<input
-					type="text"
-					value={editingText}
-					onChange={(e) => onSetEditingText(e.target.value)}
-					onKeyDown={(e) => {
-						if (e.key === 'Enter') onSaveEdit(todo.id);
-						if (e.key === 'Escape') onCancelEdit();
-					}}
-					className={styles.editInput}
-					autoFocus
-				/>
-			) : (
-				<span className={styles.todoText}>{todo.title}</span>
-			)}
+			<Link to={`/task/${todo.id}`} className={styles.todoLink}>
+				<span className={styles.todoText}>{truncateText(todo.title)}</span>
+			</Link>
 
-			<div className={styles.actions}>
-				{isEditing ? (
-					<>
-						<button
-							onClick={() => onSaveEdit(todo.id)}
-							className={styles.saveButton}
-						>
-							Сохранить
-						</button>
-						<button onClick={onCancelEdit} className={styles.cancelButton}>
-							Отменить
-						</button>
-					</>
-				) : (
-					<>
-						<button
-							onClick={() => onStartEditing(todo)}
-							className={styles.editButton}
-						>
-							Изменить
-						</button>
-						<button
-							onClick={() => onDelete(todo.id)}
-							className={styles.deleteButton}
-						>
-							Удалить
-						</button>
-					</>
-				)}
+			<div className={styles.status}>
+				{todo.completed ? '✓ Выполнено' : '⏳ В процессе'}
 			</div>
 		</li>
 	);

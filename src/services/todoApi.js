@@ -10,6 +10,15 @@ export const todoApi = {
 		});
 	},
 
+	getById: (id) => {
+		return fetch(`${API_URL}/${id}`).then((response) => {
+			if (!response.ok) {
+				throw new Error('Задача не найдена');
+			}
+			return response.json();
+		});
+	},
+
 	create: (todoData) => {
 		return fetch(API_URL, {
 			method: 'POST',
